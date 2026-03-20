@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManabiFlow - 学びフロー</title>
+  <style>
+    :root {
+      --primary: #1A56DB;
+      --primary-dark: #1444B0;
+      --bg: #F9FAFB;
+      --text: #1F2937;
+      --text-light: #6B7280;
+      --white: #FFFFFF;
+      --orange: #F97316;
+      --gold: #F59E0B;
+      --purple: #8B5CF6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 80px 20px 60px;
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .hero .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+    .hero .tagline {
+      font-size: 1rem;
+      opacity: 0.8;
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: 14px 28px;
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.3s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+    }
+    .contact {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--white);
+    }
+    .contact p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+    .contact a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .hero .subtitle { font-size: 1rem; }
+      .hero-icon { font-size: 60px; }
+      .nav-links { flex-direction: column; align-items: center; }
+      .nav-links a { width: 80%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-icon">📚</div>
+    <h1>ManabiFlow</h1>
+    <p class="subtitle">学びフロー ― YouTubeを学びに変える</p>
+    <p class="tagline">AIがYouTube動画を構造化し、あなただけの学習カリキュラムを自動生成。毎日5分の修行で、動画視聴を本物の学びに変えるアプリです。</p>
+    <div class="nav-links">
+      <a href="features.html">🎓 機能紹介</a>
+      <a href="privacy.html">📋 プライバシーポリシー</a>
+      <a href="terms.html">📄 利用規約</a>
+    </div>
+  </section>
+  <section class="contact">
+    <p>お問い合わせ: <a href="mailto:orubisu.io3@gmail.com">orubisu.io3@gmail.com</a></p>
+  </section>
+  <footer>
+    &copy; 2026 ManabiFlow. All rights reserved.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManabiFlow - プライバシーポリシー</title>
+  <style>
+    :root {
+      --primary: #1A56DB;
+      --bg: #F9FAFB;
+      --text: #1F2937;
+      --text-light: #6B7280;
+      --white: #FFFFFF;
+      --purple: #8B5CF6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 48px 20px 32px;
+    }
+    .header h1 { font-size: 2rem; font-weight: 800; }
+    .header .date { opacity: 0.8; font-size: 0.9rem; margin-top: 8px; }
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 48px 20px 60px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-top: 40px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #E5E7EB;
+    }
+    h3 {
+      font-size: 1.1rem;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+    p { margin-bottom: 12px; }
+    ul {
+      margin: 8px 0 16px 24px;
+    }
+    ul li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid #E5E7EB;
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background: var(--white); }
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      background: var(--white);
+      border-top: 1px solid #E5E7EB;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 0.9rem;
+    }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      table { font-size: 0.85rem; }
+      th, td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1>ManabiFlow プライバシーポリシー</h1>
+    <p class="date">最終更新日: 2026年3月21日</p>
+  </header>
+
+  <div class="content">
+
+    <h2>はじめに</h2>
+    <p>ManabiFlow（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めます。本プライバシーポリシーは、本アプリがどのような情報を収集し、どのように利用・保護するかを説明するものです。</p>
+
+    <h2>1. 収集する情報</h2>
+
+    <h3>1.1 アカウント情報</h3>
+    <ul>
+      <li><strong>Google アカウント情報:</strong> Google サインイン利用時に、表示名・メールアドレス・プロフィール画像を取得</li>
+      <li><strong>Apple アカウント情報:</strong> Sign in with Apple 利用時に、ユーザー名・メールアドレスを取得</li>
+      <li><strong>ユーザーID:</strong> Firebase が自動生成する識別子</li>
+    </ul>
+
+    <h3>1.2 ユーザーが入力するデータ</h3>
+    <ul>
+      <li><strong>YouTube動画URL:</strong> カリキュラム生成のために入力された動画リンク</li>
+      <li><strong>学習データ:</strong> カリキュラムの進捗、クイズの回答履歴、学習時間</li>
+      <li><strong>ストリーク情報:</strong> 毎日の学習記録、連続学習日数</li>
+      <li><strong>バッジ情報:</strong> 獲得したスキルバッジの種類と達成日</li>
+      <li><strong>ノート:</strong> ユーザーが学習中に作成したメモ</li>
+    </ul>
+
+    <h3>1.3 自動的に収集する情報</h3>
+    <ul>
+      <li><strong>デバイス情報:</strong> OS バージョン、デバイスモデル（クラッシュレポート・互換性の目的）</li>
+      <li><strong>利用状況:</strong> アプリの起動・機能利用の統計情報（Firebase Analytics が有効な場合）</li>
+      <li><strong>プッシュ通知トークン:</strong> Firebase Cloud Messaging によるデイリーチャレンジ通知の送信に使用</li>
+    </ul>
+
+    <h3>1.4 広告に関する情報</h3>
+    <ul>
+      <li><strong>広告識別子:</strong> Google AdMob がパーソナライズ広告の表示のために収集する場合があります</li>
+      <li>広告に関するデータ収集は Google のプライバシーポリシーに準じます</li>
+    </ul>
+
+    <h2>2. 情報の利用目的</h2>
+    <p>収集した情報は、以下の目的でのみ利用します。</p>
+    <table>
+      <thead>
+        <tr><th>目的</th><th>利用するデータ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>アカウント認証・管理</td><td>Google/Appleアカウント情報</td></tr>
+        <tr><td>AIカリキュラム生成</td><td>YouTube動画URL</td></tr>
+        <tr><td>クイズ・学習機能の提供</td><td>学習データ、クイズ回答履歴</td></tr>
+        <tr><td>ストリーク・バッジ機能の提供</td><td>ストリーク情報、バッジ情報</td></tr>
+        <tr><td>デイリーチャレンジ通知の送信</td><td>プッシュ通知トークン</td></tr>
+        <tr><td>学習進捗の可視化</td><td>学習データ、ストリーク情報</td></tr>
+        <tr><td>広告の表示</td><td>広告識別子（Google AdMob 経由）</td></tr>
+        <tr><td>アプリの改善・不具合対応</td><td>デバイス情報、利用状況</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. 第三者サービスとのデータ共有</h2>
+    <p>本アプリは以下の第三者サービスを利用しており、それぞれのプライバシーポリシーが適用されます。</p>
+    <table>
+      <thead>
+        <tr><th>サービス</th><th>用途</th><th>共有されるデータ</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Firebase Authentication</td><td>ユーザー認証</td><td>メールアドレス、認証トークン</td></tr>
+        <tr><td>Cloud Firestore</td><td>データ保存</td><td>学習データ、カリキュラム等のユーザーデータ</td></tr>
+        <tr><td>Firebase Cloud Messaging</td><td>プッシュ通知</td><td>デバイストークン</td></tr>
+        <tr><td>OpenAI API</td><td>AIカリキュラム生成・クイズ作成・チューター機能</td><td>テキストプロンプト</td></tr>
+        <tr><td>YouTube Data API</td><td>動画情報の取得</td><td>動画URL・メタデータ</td></tr>
+        <tr><td>Google AdMob</td><td>広告配信</td><td>広告識別子、デバイス情報</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. データの保存と管理</h2>
+
+    <h3>4.1 保存場所</h3>
+    <p>ユーザーデータは Google Cloud（Firebase）に保存されます。</p>
+
+    <h3>4.2 セキュリティ</h3>
+    <ul>
+      <li>Firebase Security Rules により、各ユーザーは自身のデータにのみアクセスできます。</li>
+      <li>通信は TLS/SSL で暗号化されています。</li>
+      <li>APIキーは端末内でセキュアに保存されます（FlutterSecureStorage）。</li>
+    </ul>
+
+    <h3>4.3 保存期間</h3>
+    <ul>
+      <li>アカウントが有効な間、ユーザーデータは保持されます。</li>
+      <li>アカウント削除後、ユーザーデータは30日以内に完全削除されます。</li>
+    </ul>
+
+    <h2>5. ユーザーの権利</h2>
+    <ol>
+      <li><strong>アクセス権:</strong> 自身のデータの閲覧（アプリ内の各画面から確認可能）</li>
+      <li><strong>修正権:</strong> プロフィール情報の編集</li>
+      <li><strong>削除権:</strong> アカウントおよび関連データの削除（プロフィール画面から実行可能）</li>
+      <li><strong>通知の停止:</strong> 端末の設定からプッシュ通知を無効化</li>
+    </ol>
+
+    <h2>6. 子どもの利用</h2>
+    <p>本アプリは13歳未満の子どもを対象としていません。13歳未満の方が個人情報を提供していることが判明した場合、速やかに当該データを削除します。</p>
+
+    <h2>7. アクセス権限</h2>
+    <table>
+      <thead>
+        <tr><th>権限</th><th>用途</th><th>必須/任意</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>通知</td><td>デイリーチャレンジのリマインダー</td><td>任意</td></tr>
+        <tr><td>インターネット</td><td>AI機能・データ同期・動画再生</td><td>必須</td></tr>
+      </tbody>
+    </table>
+    <p>通知の権限を付与しない場合でも、アプリの基本機能は利用できます。</p>
+
+    <h2>8. Cookie とトラッキング</h2>
+    <p>本アプリのモバイル版では Cookie を使用しません。</p>
+
+    <h2>9. ポリシーの変更</h2>
+    <p>本プライバシーポリシーは、法令の変更やサービスの更新に伴い変更される場合があります。重要な変更がある場合は、アプリ内通知またはメールでお知らせします。</p>
+
+    <h2>10. お問い合わせ</h2>
+    <ul>
+      <li><strong>メール:</strong> <a href="mailto:orubisu.io3@gmail.com">orubisu.io3@gmail.com</a></li>
+      <li><strong>アプリ内:</strong> プロフィール画面 → お問い合わせ</li>
+    </ul>
+
+    <h2>11. 準拠法</h2>
+    <p>本プライバシーポリシーは日本法に準拠します。</p>
+
+  </div>
+
+  <footer>
+    <a href="index.html">トップ</a>
+    <span>プライバシーポリシー</span>
+    <a href="terms.html">利用規約</a>
+  </footer>
+
+</body>
+</html>

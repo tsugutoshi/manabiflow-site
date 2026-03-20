@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManabiFlow - 機能紹介</title>
+  <style>
+    :root {
+      --primary: #1A56DB;
+      --primary-dark: #1444B0;
+      --bg: #F9FAFB;
+      --text: #1F2937;
+      --text-light: #6B7280;
+      --white: #FFFFFF;
+      --orange: #F97316;
+      --gold: #F59E0B;
+      --purple: #8B5CF6;
+      --bronze: #CD7F32;
+      --silver: #9CA3AF;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans JP', 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+    .header h1 { font-size: 2.5rem; font-weight: 800; }
+    .header .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-top: 8px;
+    }
+    .header .tagline {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      max-width: 600px;
+      margin: 16px auto 24px;
+    }
+    .header .back-link {
+      display: inline-block;
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.8;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+    .header .back-link:hover { opacity: 1; }
+
+    /* Section base */
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      color: var(--primary);
+    }
+
+    /* Feature cards */
+    .features-grid {
+      display: grid;
+      gap: 32px;
+    }
+    .feature-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .feature-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+    .feature-card p {
+      color: var(--text-light);
+      margin-bottom: 16px;
+    }
+    .feature-card .checklist {
+      list-style: none;
+      padding: 0;
+    }
+    .feature-card .checklist li {
+      padding: 4px 0;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .feature-card .checklist li::before {
+      content: '✓';
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 8px;
+    }
+
+    /* AI Steps */
+    .ai-section {
+      background: var(--white);
+      padding: 60px 20px;
+    }
+    .ai-steps {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 32px;
+    }
+    .ai-step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .ai-step-number {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    .ai-step h4 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+    .ai-step p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+    }
+
+    /* Target audience */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .audience-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .audience-card .emoji { font-size: 28px; }
+    .audience-card span { font-size: 0.95rem; }
+
+    /* How to use */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .step-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+    .step-card h4 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    .step-card p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    /* Badges section */
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .badge-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      width: 140px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .badge-item .badge-icon { font-size: 40px; margin-bottom: 8px; }
+    .badge-item .badge-name { font-weight: 600; font-size: 0.95rem; }
+    .badge-item .badge-desc { font-size: 0.8rem; color: var(--text-light); margin-top: 4px; }
+
+    /* Pricing */
+    .pricing-info {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .pricing-item {
+      padding: 8px 0;
+      font-size: 1.05rem;
+    }
+    .pricing-item .icon { margin-right: 8px; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .cta-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .cta-section p {
+      opacity: 0.9;
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .store-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .store-btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: var(--white);
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s;
+    }
+    .store-btn:hover { transform: translateY(-2px); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      background: var(--white);
+      border-top: 1px solid #E5E7EB;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 0.9rem;
+    }
+    footer a:hover { text-decoration: underline; }
+    footer .copyright {
+      color: var(--text-light);
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.8rem; }
+      .section-title { font-size: 1.5rem; }
+      .ai-step { flex-direction: column; align-items: center; text-align: center; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>📚 ManabiFlow（学びフロー）</h1>
+    <p class="subtitle">AI学習ナビ ― YouTubeを学びに変える</p>
+    <p class="tagline">毎日の「何を勉強しよう？」「動画を見ても身につかない…」を解決する、AI搭載の学習カリキュラムアプリです。</p>
+    <a href="index.html" class="back-link">🏠 アプリを見る</a>
+  </header>
+
+  <!-- できること -->
+  <section class="section">
+    <h2 class="section-title">ManabiFlow でできること</h2>
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>AIカリキュラム自動生成</h3>
+        <p>YouTubeの動画リンクを貼るだけで、AIが動画内容を分析し、構造化された学習カリキュラムを自動生成します。</p>
+        <ul class="checklist">
+          <li>YouTube動画のURLを貼るだけ → AIが内容を構造化</li>
+          <li>動画ごとに学習ステップを自動作成</li>
+          <li>複数動画を組み合わせたカリキュラム設計</li>
+          <li>進捗に応じた最適な学習順序の提案</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚔️</div>
+        <h3>毎日5分の修行チャレンジ</h3>
+        <p>ゲーミフィケーションを活用した毎日の学習チャレンジ。短時間の集中学習で、知識を定着させます。</p>
+        <ul class="checklist">
+          <li>1日5分の集中学習セッション</li>
+          <li>カスタマイズ可能な通知時間</li>
+          <li>ストリーク（連続記録）システムで習慣化</li>
+          <li>月2回の猶予日で無理なく継続</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>AIクイズで理解度チェック</h3>
+        <p>学習した動画内容に基づいて、AIが自動でクイズを生成。5〜10問の問題で理解度を確認できます。</p>
+        <ul class="checklist">
+          <li>動画内容に基づく自動クイズ生成</li>
+          <li>1セッション5〜10問の最適な分量</li>
+          <li>正解率に応じたフィードバック</li>
+          <li>苦手分野の自動検出と復習提案</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏅</div>
+        <h3>スキルバッジシステム</h3>
+        <p>学習の成果をバッジで可視化。ブロンズからプラチナまで、4段階のバッジを獲得してモチベーションを維持。</p>
+        <ul class="checklist">
+          <li>ブロンズ・シルバー・ゴールド・プラチナの4段階</li>
+          <li>クイズ正解率と動画学習数で解放</li>
+          <li>プラチナは90日連続で達成</li>
+          <li>QRコード共有・LinkedIn連携で実績をアピール</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AIチューター</h3>
+        <p>わからないことがあれば、AIチューターに質問。Markdown形式で丁寧に解説してくれます。</p>
+        <ul class="checklist">
+          <li>学習中の疑問にリアルタイムで回答</li>
+          <li>Markdown形式のわかりやすい説明</li>
+          <li>動画の内容に沿った補足解説</li>
+          <li>理解度に合わせた説明レベルの調整</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>学習進捗の見える化</h3>
+        <p>学習の進み具合をチャートやグラフで可視化。ストリーク記録やバッジ獲得状況も一目で確認。</p>
+        <ul class="checklist">
+          <li>学習時間・クイズ成績のグラフ表示</li>
+          <li>ストリークカレンダーで継続状況を確認</li>
+          <li>カリキュラムごとの進捗率を表示</li>
+          <li>マイルストーン達成の通知</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">▶️</div>
+        <h3>YouTube動画のインライン再生</h3>
+        <p>アプリ内で直接YouTube動画を再生。学習画面を切り替えることなく、動画と教材を同時に確認できます。</p>
+        <ul class="checklist">
+          <li>アプリ内でのシームレスな動画再生</li>
+          <li>学習コンテンツと動画の同時表示</li>
+          <li>関連する動画セクションへのジャンプ</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>プライバシーを大切に</h3>
+        <p>大切な学習データを安全に守ります。</p>
+        <ul class="checklist">
+          <li>Firebaseサーバーに暗号化保存</li>
+          <li>個人の学習データは本人のみアクセス可能</li>
+          <li>アカウント削除でデータも完全消去</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AIサポート -->
+  <section class="ai-section">
+    <div class="section">
+      <h2 class="section-title">🤖 AIがあなたの学習をサポート</h2>
+      <div class="ai-steps">
+        <div class="ai-step">
+          <div class="ai-step-number">1</div>
+          <div>
+            <h4>🎬 動画を貼るだけでカリキュラム作成</h4>
+            <p>YouTubeの動画URLを入力 → AIが動画の内容を分析し、学習ステップに分解。何を、どの順番で学べばいいかを自動で設計します。</p>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="ai-step-number">2</div>
+          <div>
+            <h4>📝 クイズで知識を定着</h4>
+            <p>学習した内容に基づいて自動生成されたクイズに毎日チャレンジ。AIが正解率を分析し、苦手なポイントを重点的に復習できます。</p>
+          </div>
+        </div>
+        <div class="ai-step">
+          <div class="ai-step-number">3</div>
+          <div>
+            <h4>🏆 バッジを集めて成長を実感</h4>
+            <p>学習を続けるとスキルバッジを獲得。ブロンズからプラチナまでステップアップし、QRコードやLinkedInで成果を共有できます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- バッジ紹介 -->
+  <section class="section">
+    <h2 class="section-title">🏅 スキルバッジ</h2>
+    <div class="badge-row">
+      <div class="badge-item">
+        <div class="badge-icon" style="color: var(--bronze);">🥉</div>
+        <div class="badge-name">ブロンズ</div>
+        <div class="badge-desc">正解率60%<br>動画3本完了</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-icon" style="color: var(--silver);">🥈</div>
+        <div class="badge-name">シルバー</div>
+        <div class="badge-desc">正解率80%<br>動画5本完了</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-icon" style="color: var(--gold);">🥇</div>
+        <div class="badge-name">ゴールド</div>
+        <div class="badge-desc">正解率90%<br>動画10本完了</div>
+      </div>
+      <div class="badge-item">
+        <div class="badge-icon" style="color: var(--purple);">💎</div>
+        <div class="badge-name">プラチナ</div>
+        <div class="badge-desc">ゴールド条件<br>+ 90日連続</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ストリーク -->
+  <section class="ai-section">
+    <div class="section">
+      <h2 class="section-title">🔥 ストリークシステム</h2>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <span class="emoji">🔵</span>
+          <span><strong>7日連続</strong> ― ブルーストリーク達成</span>
+        </div>
+        <div class="audience-card">
+          <span class="emoji">🟠</span>
+          <span><strong>30日連続</strong> ― オレンジストリーク達成</span>
+        </div>
+        <div class="audience-card">
+          <span class="emoji">🟡</span>
+          <span><strong>100日連続</strong> ― ゴールドストリーク達成</span>
+        </div>
+        <div class="audience-card">
+          <span class="emoji">🛡️</span>
+          <span><strong>猶予日</strong> ― 月2回まで休んでもOK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- おすすめ -->
+  <section class="section">
+    <h2 class="section-title">こんな方におすすめ</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <span class="emoji">🤔</span>
+        <span>YouTube動画を見ても内容が定着しない方</span>
+      </div>
+      <div class="audience-card">
+        <span class="emoji">📱</span>
+        <span>スキマ時間を有効に学習に使いたい方</span>
+      </div>
+      <div class="audience-card">
+        <span class="emoji">🎯</span>
+        <span>独学で効率よくスキルアップしたい方</span>
+      </div>
+      <div class="audience-card">
+        <span class="emoji">🔥</span>
+        <span>学習を習慣化したい方</span>
+      </div>
+      <div class="audience-card">
+        <span class="emoji">🏆</span>
+        <span>学習成果を可視化・共有したい方</span>
+      </div>
+      <div class="audience-card">
+        <span class="emoji">💡</span>
+        <span>AI活用で学習効率を上げたい方</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使い方 -->
+  <section class="ai-section">
+    <div class="section">
+      <h2 class="section-title">使い方</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h4>アプリをダウンロード</h4>
+          <p>App Store または Google Play から ManabiFlow をダウンロード。GoogleまたはAppleアカウントで登録します。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h4>動画を登録</h4>
+          <p>学びたいYouTube動画のURLを貼り付け。AIが自動で内容を分析し、カリキュラムを生成します。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h4>毎日の修行に挑戦</h4>
+          <p>1日5分のデイリーチャレンジでクイズに挑戦。知識を着実に定着させましょう。</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h4>バッジを獲得</h4>
+          <p>学習を続けてスキルバッジをアンロック。成果をQRコードやLinkedInで共有しましょう。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 料金 -->
+  <section class="section">
+    <h2 class="section-title">ご利用について</h2>
+    <div class="pricing-info">
+      <p class="pricing-item"><span class="icon">✅</span>基本機能は無料でお使いいただけます</p>
+      <p class="pricing-item"><span class="icon">⭐</span>一部のプレミアム機能はサブスクリプションでご利用いただけます</p>
+      <p class="pricing-item"><span class="icon">📧</span>アカウント登録にはGoogleまたはAppleアカウントが必要です</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>今すぐ始めよう</h2>
+    <p>無料でダウンロードして、YouTube動画を本物の学びに変えましょう。</p>
+    <div class="store-buttons">
+      <a href="#" class="store-btn">📥 App Store</a>
+      <a href="#" class="store-btn">▶ Google Play</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div>
+      <a href="index.html">トップ</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="terms.html">利用規約</a>
+      <a href="mailto:orubisu.io3@gmail.com">お問い合わせ</a>
+    </div>
+    <p class="copyright">&copy; 2026 ManabiFlow. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
